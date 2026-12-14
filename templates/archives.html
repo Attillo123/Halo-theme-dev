@@ -8,7 +8,7 @@
           <h2 th:text="${archive.year}">2026</h2>
           <div class="archive-month" th:each="month : ${archive.months}">
             <h3 th:text="|${month.month} 月|">12 月</h3>
-            <ul><li th:each="post : ${month.posts}"><time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'MM.dd')}">12.14</time><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">把今天的太阳装进口袋</a><span th:if="${post.pinned}" class="post-pin">置顶</span></li></ul>
+            <ul><li th:each="post : ${month.posts}"><time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'MM.dd')}">12.14</time><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">把今天的太阳装进口袋</a><span th:if="${post.spec.pinned}" class="post-pin">置顶</span></li></ul>
           </div>
         </section>
       </section>

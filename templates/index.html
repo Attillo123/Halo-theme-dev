@@ -38,11 +38,11 @@
         </div>
 
         <div class="post-grid" th:if="${not #lists.isEmpty(posts.items)}">
-          <article class="post-card" th:each="post : ${posts.items}" th:classappend="${post.pinned} ? ' post-card-pinned'">
+          <article class="post-card" th:each="post : ${posts.items}" th:classappend="${post.spec.pinned} ? ' post-card-pinned'">
             <a class="post-image" th:href="@{${post.status.permalink}}" th:aria-label="|阅读：${post.spec.title}|">
               <img th:if="${not #strings.isEmpty(post.spec.cover)}" th:src="${post.spec.cover}" alt="" loading="lazy" />
               <div class="image-placeholder" th:unless="${not #strings.isEmpty(post.spec.cover)}" aria-hidden="true"><span class="placeholder-sun">✳</span><span class="placeholder-cat">☁</span></div>
-              <span class="post-pin" th:if="${post.pinned}">置顶</span>
+              <span class="post-pin" th:if="${post.spec.pinned}">置顶</span>
             </a>
             <div class="post-card-body">
               <div class="post-meta">

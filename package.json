@@ -1,9 +1,10 @@
 {
   "name": "halo-theme-little-sunshine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A warm birthday and everyday blog theme for Halo.",
   "scripts": {
+    "preview": "node scripts/preview.mjs",
     "build": "theme-package"
   },
   "license": "GPL-3.0",
