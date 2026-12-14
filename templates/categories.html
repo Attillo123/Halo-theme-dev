@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |文章分类 - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap taxonomy-page">
+      <header class="page-heading"><p class="eyebrow">SORTED BY LITTLE THEMES</p><h1>分类目录 <span aria-hidden="true">✿</span></h1><p>按心情和主题，把日常分进不同的小抽屉。</p></header>
+      <div class="taxonomy-panel" th:if="${not #lists.isEmpty(categories)}"><th:block th:replace="~{modules/category-tree :: tree(categories=${categories})}"></th:block></div>
+      <div class="empty-notes" th:unless="${not #lists.isEmpty(categories)}"><span aria-hidden="true">☁</span><div><h2>还没有分类</h2><p>创建分类后，文章会在这里找到自己的小抽屉。</p></div></div>
+    </div>
+  </th:block>
+</html>

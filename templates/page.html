@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |${singlePage.spec.title} - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap reading-page">
+      <nav class="breadcrumbs" aria-label="面包屑"><a th:href="@{/}">首页</a><span>/</span><span th:text="${singlePage.spec.title}">页面标题</span></nav>
+      <article class="article-shell">
+        <header class="article-header"><p class="eyebrow">A LITTLE CORNER</p><h1 th:text="${singlePage.spec.title}">页面标题</h1></header>
+        <div class="article-content" th:utext="${singlePage.content.content}"><p>页面内容会显示在这里。</p></div>
+        <div class="comment-area" th:if="${haloCommentEnabled}"><p class="eyebrow">SAY SOMETHING KIND</p><halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" /></div>
+      </article>
+    </div>
+  </th:block>
+</html>

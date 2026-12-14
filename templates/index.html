@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = ${site.title ?: '小太阳的日常'})}">
+  <th:block th:fragment="content">
+    <div class="page-wrap home-page">
+      <section class="birthday-hero" th:if="${theme.config.style?.show_birthday_hero != false}" th:attr="data-birthday=${theme.config.birthday?.birthday_date ?: ''}">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-star">✳</span> A DAY MADE JUST FOR YOU</p>
+          <h1><span th:text="${theme.config.birthday?.friend_name ?: '今天的主角'}">今天的主角</span><br />生日快乐！</h1>
+          <p class="hero-tagline" th:text="${theme.config.profile?.tagline ?: '把日子过成一颗软乎乎的荷包蛋。'}">把日子过成一颗软乎乎的荷包蛋。</p>
+          <p class="birthday-countdown" data-countdown aria-live="polite">正在准备一份小惊喜……</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-open-letter>拆开生日祝福 <span aria-hidden="true">↗</span></button>
+            <a class="button button-quiet" href="#latest-posts">逛逛日常 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="handwritten">今天也要被世界好好喜欢呀 <span aria-hidden="true">♡</span></p>
+        </div>
+        <div class="hero-art" role="img" aria-label="一只睡在格子毯上的白猫，旁边有暖黄色的太阳花">
+          <span class="art-spark art-spark-one" aria-hidden="true">✳</span>
+          <span class="art-spark art-spark-two" aria-hidden="true">✦</span>
+          <span class="art-orbit" aria-hidden="true"></span>
+          <div class="art-photo">
+            <img th:if="${not #strings.isEmpty(theme.config.birthday?.birthday_photo)}" th:src="${theme.config.birthday.birthday_photo}" alt="生日纪念照片" />
+            <img th:unless="${not #strings.isEmpty(theme.config.birthday?.birthday_photo)}" th:src="@{/assets/images/friend-cat.jpg}" alt="睡在格子毯上的白猫，额头像荷包蛋一样有一颗黄色小点" />
+          </div>
+          <div class="art-caption"><span>一颗软乎乎的</span><strong>荷包蛋日</strong><span aria-hidden="true">☼</span></div>
+          <span class="art-doodle" aria-hidden="true">♡</span>
+        </div>
+        <div class="hero-bottom-note"><span aria-hidden="true">✿</span> 今天的愿望，慢慢实现就好 <span aria-hidden="true">✿</span></div>
+      </section>
+
+      <section class="latest-section" id="latest-posts" aria-labelledby="latest-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NOTES FROM EVERYDAY</p>
+            <h2 id="latest-title">最近写下的 <span aria-hidden="true">✿</span></h2>
+          </div>
+          <a class="text-link" th:href="${#theme.route('/archives')}">所有文章 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="post-grid" th:if="${not #lists.isEmpty(posts.items)}">
+          <article class="post-card" th:each="post : ${posts.items}" th:classappend="${post.pinned} ? ' post-card-pinned'">
+            <a class="post-image" th:href="@{${post.status.permalink}}" th:aria-label="|阅读：${post.spec.title}|">
+              <img th:if="${not #strings.isEmpty(post.spec.cover)}" th:src="${post.spec.cover}" alt="" loading="lazy" />
+              <div class="image-placeholder" th:unless="${not #strings.isEmpty(post.spec.cover)}" aria-hidden="true"><span class="placeholder-sun">✳</span><span class="placeholder-cat">☁</span></div>
+              <span class="post-pin" th:if="${post.pinned}">置顶</span>
+            </a>
+            <div class="post-card-body">
+              <div class="post-meta">
+                <time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy.MM.dd')}">2026.12.14</time>
+                <span th:if="${not #lists.isEmpty(post.categories)}" th:text="${post.categories[0].spec.displayName}">生活碎片</span>
+              </div>
+              <h3><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">把今天的太阳装进口袋</a></h3>
+              <p class="post-excerpt" th:text="${post.status.excerpt ?: '记下一些平常日子里闪闪发亮的小事。'}">记下一些平常日子里闪闪发亮的小事。</p>
+              <a class="card-arrow" th:href="@{${post.status.permalink}}" th:aria-label="|继续阅读：${post.spec.title}|">↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-notes" th:unless="${not #lists.isEmpty(posts.items)}">
+          <span aria-hidden="true">☁</span>
+          <div><h3>这里还安安静静的</h3><p>第一篇故事正在路上。等你写下它，日常就有了新的小星星。</p></div>
+        </div>
+
+        <nav class="pagination" aria-label="文章分页" th:if="${posts.hasPrevious() || posts.hasNext()}">
+          <a th:if="${posts.hasPrevious()}" th:href="@{${posts.prevUrl}}">← 更新的文章</a>
+          <span th:text="|${posts.page} / ${posts.totalPages}|">1 / 1</span>
+          <a th:if="${posts.hasNext()}" th:href="@{${posts.nextUrl}}">更早的文章 →</a>
+        </nav>
+      </section>
+
+      <section class="about-card" id="about" aria-labelledby="about-title">
+        <div class="about-avatar"><img th:src="@{/assets/images/friend-mascot.png}" alt="小太阳头像" loading="lazy" /></div>
+        <div class="about-copy">
+          <p class="eyebrow">A LITTLE ABOUT ME</p>
+          <h2 id="about-title">嗨，这里是<span th:text="${theme.config.birthday?.friend_name ?: '小太阳'}">小太阳</span>的角落</h2>
+          <p th:text="${theme.config.profile?.about ?: '这里装着生活里的小太阳、晚风和一些认真写下的故事。'}">这里装着生活里的小太阳、晚风和一些认真写下的故事。</p>
+        </div>
+        <span class="about-spark" aria-hidden="true">✳</span>
+      </section>
+    </div>
+  </th:block>
+</html>

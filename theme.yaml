@@ -1,0 +1,21 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: little-sunshine
+spec:
+  displayName: 小太阳生日博客
+  author:
+    name: Attillo123
+    website: "https://github.com/Attillo123"
+  description: "从生日惊喜开始的暖黄奶油风生活博客，灵感来自两张毛绒小猫头像。"
+  logo: "/themes/little-sunshine/assets/images/friend-mascot.png"
+  homepage: "https://github.com/Attillo123/Halo-theme-dev"
+  repo: "https://github.com/Attillo123/Halo-theme-dev.git"
+  issues: "https://github.com/Attillo123/Halo-theme-dev/issues"
+  settingName: "little-sunshine-setting"
+  configMapName: "little-sunshine-configMap"
+  version: "1.0.0"
+  requires: ">=2.4.0"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/Attillo123/Halo-theme-dev/blob/main/LICENSE"

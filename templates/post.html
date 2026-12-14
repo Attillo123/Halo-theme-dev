@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |${post.spec.title} - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap reading-page">
+      <nav class="breadcrumbs" aria-label="面包屑"><a th:href="@{/}">首页</a><span>/</span><a th:href="${#theme.route('/archives')}">文章</a><span>/</span><span th:text="${post.spec.title}">文章标题</span></nav>
+      <article class="article-shell">
+        <header class="article-header">
+          <div class="post-meta"><time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy.MM.dd')}">2026.12.14</time><span th:if="${post.pinned}" class="post-pin">置顶</span></div>
+          <h1 th:text="${post.spec.title}">文章标题</h1>
+          <p class="article-excerpt" th:if="${not #strings.isEmpty(post.status.excerpt)}" th:text="${post.status.excerpt}">文章摘要。</p>
+          <div class="article-categories" th:if="${not #lists.isEmpty(post.categories)}"><a th:each="category : ${post.categories}" th:href="@{${category.status.permalink}}" th:text="${category.spec.displayName}">生活碎片</a></div>
+        </header>
+        <figure class="article-cover" th:if="${not #strings.isEmpty(post.spec.cover)}"><img th:src="${post.spec.cover}" th:alt="${post.spec.title}" /></figure>
+        <div class="article-content" th:utext="${post.content.content}"><p>文章内容会显示在这里。</p></div>
+        <footer class="article-footer" th:if="${not #lists.isEmpty(post.tags)}"><span>写在这篇里的小标签</span><div class="tag-list"><a th:each="tag : ${post.tags}" th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}">生活</a></div></footer>
+        <div class="comment-area" th:if="${haloCommentEnabled and post.spec.allowComment}">
+          <p class="eyebrow">SAY SOMETHING KIND</p>
+          <halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" />
+        </div>
+      </article>
+      <a class="back-home" th:href="@{/}">← 回到小太阳的日常</a>
+    </div>
+  </th:block>
+</html>

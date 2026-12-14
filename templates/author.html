@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |${author.spec.displayName} - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap taxonomy-page">
+      <header class="author-card">
+        <img th:if="${not #strings.isEmpty(author.spec.avatar)}" th:src="${author.spec.avatar}" th:alt="${author.spec.displayName}" />
+        <div class="author-avatar-placeholder" th:unless="${not #strings.isEmpty(author.spec.avatar)}" aria-hidden="true">☼</div>
+        <div><p class="eyebrow">A SUNNY LITTLE WRITER</p><h1 th:text="${author.spec.displayName}">作者</h1><p th:if="${not #strings.isEmpty(author.spec.bio)}" th:text="${author.spec.bio}">作者简介</p></div>
+      </header>
+      <div class="simple-post-list" th:if="${not #lists.isEmpty(posts.items)}"><article class="simple-post-row" th:each="post : ${posts.items}"><time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy.MM.dd')}">2026.12.14</time><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">文章标题</a><span class="row-arrow" aria-hidden="true">↗</span></article></div>
+      <div class="empty-notes" th:unless="${not #lists.isEmpty(posts.items)}"><span aria-hidden="true">☁</span><div><h2>还没有发布文章</h2><p>这位作者的故事很快会出现在这里。</p></div></div>
+      <nav class="pagination" aria-label="作者文章分页" th:if="${posts.hasPrevious() || posts.hasNext()}"><a th:if="${posts.hasPrevious()}" th:href="@{${posts.prevUrl}}">← 上一页</a><span th:text="|${posts.page} / ${posts.totalPages}|">1 / 1</span><a th:if="${posts.hasNext()}" th:href="@{${posts.nextUrl}}">下一页 →</a></nav>
+    </div>
+  </th:block>
+</html>

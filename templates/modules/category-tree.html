@@ -1,0 +1,11 @@
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="tree (categories)" class="category-tree">
+  <li th:each="category : ${categories}">
+    <a class="taxonomy-row" th:href="@{${category.status.permalink}}">
+      <span class="taxonomy-icon" aria-hidden="true">✿</span>
+      <span class="taxonomy-name" th:text="${category.spec.displayName}">生活碎片</span>
+      <span class="taxonomy-count" th:text="${category.postCount}">0</span>
+      <span class="taxonomy-arrow" aria-hidden="true">↗</span>
+    </a>
+    <ul th:if="${not #lists.isEmpty(category.children)}" th:replace="~{modules/category-tree :: tree(categories=${category.children})}"></ul>
+  </li>
+</ul>

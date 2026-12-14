@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |文章标签 - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap taxonomy-page">
+      <header class="page-heading"><p class="eyebrow">LITTLE THINGS, LITTLE WORDS</p><h1>文章标签 <span aria-hidden="true">✿</span></h1><p>给每一篇小故事，留一个方便重逢的记号。</p></header>
+      <div class="tag-cloud" th:if="${not #lists.isEmpty(tags)}"><a class="tag-cloud-item" th:each="tag : ${tags}" th:href="@{${tag.status.permalink}}"><span aria-hidden="true">#</span><span th:text="${tag.spec.displayName}">生活</span><small th:text="${tag.postCount}">0</small></a></div>
+      <div class="empty-notes" th:unless="${not #lists.isEmpty(tags)}"><span aria-hidden="true">☁</span><div><h2>还没有标签</h2><p>给文章加上标签后，它们就会聚在这里。</p></div></div>
+    </div>
+  </th:block>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |${category.spec.displayName} - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap taxonomy-page">
+      <nav class="breadcrumbs" aria-label="面包屑"><a th:href="@{/}">首页</a><span>/</span><a th:href="${#theme.route('/categories')}">分类</a><span>/</span><span th:text="${category.spec.displayName}">分类</span></nav>
+      <header class="page-heading"><p class="eyebrow">A LITTLE COLLECTION</p><h1 th:text="${category.spec.displayName}">分类名称</h1><p th:if="${not #strings.isEmpty(category.spec.description)}" th:text="${category.spec.description}">收集在这个分类里的文章。</p></header>
+      <div class="simple-post-list" th:if="${not #lists.isEmpty(posts.items)}"><article class="simple-post-row" th:each="post : ${posts.items}"><time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy.MM.dd')}">2026.12.14</time><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">文章标题</a><span class="row-arrow" aria-hidden="true">↗</span></article></div>
+      <div class="empty-notes" th:unless="${not #lists.isEmpty(posts.items)}"><span aria-hidden="true">☁</span><div><h2>这个分类还没有文章</h2><p>新的故事写好后，就会出现在这里。</p></div></div>
+      <nav class="pagination" aria-label="分类文章分页" th:if="${posts.hasPrevious() || posts.hasNext()}"><a th:if="${posts.hasPrevious()}" th:href="@{${posts.prevUrl}}">← 上一页</a><span th:text="|${posts.page} / ${posts.totalPages}|">1 / 1</span><a th:if="${posts.hasNext()}" th:href="@{${posts.nextUrl}}">下一页 →</a></nav>
+    </div>
+  </th:block>
+</html>

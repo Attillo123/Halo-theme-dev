@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:fragment="html (content, pageTitle)">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffaf0" />
+    <title th:text="${pageTitle ?: site.title}">小太阳的日常</title>
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}" />
+    <script th:src="@{/assets/js/main.js}" defer></script>
+  </head>
+  <body th:style="|--sun: ${theme.config.style?.accent_color ?: '#f3bd4e'}|">
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" th:href="@{/}" aria-label="回到首页">
+          <span class="brand-avatar"><img th:src="@{/assets/images/friend-mascot.png}" alt="" /></span>
+          <span class="brand-copy">
+            <strong th:text="${site.title ?: '小太阳的日常'}">小太阳的日常</strong>
+            <span>little sunny days</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a th:href="@{/}">首页</a>
+          <a th:href="${#theme.route('/archives')}">文章</a>
+          <a th:href="${#theme.route('/categories')}">分类</a>
+          <a th:href="${#theme.route('/tags')}">标签</a>
+          <a class="nav-about" th:href="${#theme.route('/')} + '#about'">关于</a>
+        </nav>
+        <button class="header-sun" type="button" data-open-letter aria-label="打开生日祝福">✳</button>
+      </header>
+
+      <main id="main-content"><th:block th:replace="${content}"><div class="page-wrap"><p>欢迎来到小太阳的日常。</p></div></th:block></main>
+
+      <footer class="site-footer">
+        <p>愿每一个普通日子，都有一点甜。</p>
+        <div class="footer-meta">
+          <span>用一点点阳光和很多喜欢制作</span>
+          <span class="footer-flower" aria-hidden="true">✿</span>
+        </div>
+        <halo:footer />
+      </footer>
+      <dialog class="birthday-dialog" id="birthday-note" aria-labelledby="letter-title">
+        <button class="dialog-close" type="button" data-close-letter aria-label="关闭祝福">×</button>
+        <span class="dialog-sun" aria-hidden="true">✳</span>
+        <p class="eyebrow">A LITTLE BIRTHDAY NOTE</p>
+        <h2 id="letter-title"><span th:text="${theme.config.birthday?.friend_name ?: '亲爱的同学'}">亲爱的同学</span>，生日快乐！</h2>
+        <p class="letter-message" th:text="${theme.config.birthday?.birthday_message ?: '愿你新的一岁，有喜欢的事可做，有温柔的人可爱。'}">愿你新的一岁，有喜欢的事可做，有温柔的人可爱。</p>
+        <p class="letter-sign">今天的快乐，请加倍收下 ♡</p>
+      </dialog>
+    </div>
+  </body>
+</html>

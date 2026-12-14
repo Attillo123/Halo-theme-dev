@@ -1,0 +1,49 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: little-sunshine-setting
+spec:
+  forms:
+    - group: birthday
+      label: 生日惊喜
+      formSchema:
+        - $formkit: text
+          name: friend_name
+          label: 同学称呼
+          value: "亲爱的同学"
+          help: "会显示在生日首页的祝福里。"
+        - $formkit: date
+          name: birthday_date
+          label: 生日日期
+          value: ""
+          help: "填入 YYYY-MM-DD，例如 2001-08-16；日期当天会显示生日快乐。"
+        - $formkit: textarea
+          name: birthday_message
+          label: 专属祝福
+          value: "愿你新的一岁，有喜欢的事可做，有温柔的人可爱。"
+        - $formkit: attachment
+          name: birthday_photo
+          label: 生日照片
+          help: "可选，建议在 Halo 附件库中上传一张合照。"
+    - group: profile
+      label: 博客资料
+      formSchema:
+        - $formkit: text
+          name: tagline
+          label: 首页副标题
+          value: "把日子过成一颗软乎乎的荷包蛋。"
+        - $formkit: textarea
+          name: about
+          label: 关于博主
+          value: "这里装着生活里的小太阳、晚风和一些认真写下的故事。"
+    - group: style
+      label: 风格
+      formSchema:
+        - $formkit: color
+          name: accent_color
+          label: 主色调
+          value: "#f3bd4e"
+        - $formkit: checkbox
+          name: show_birthday_hero
+          label: 显示生日欢迎首页
+          value: true

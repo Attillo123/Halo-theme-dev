@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = |文章归档 - ${site.title}|)}">
+  <th:block th:fragment="content">
+    <div class="page-wrap archive-page">
+      <header class="page-heading"><p class="eyebrow">ALL THE LITTLE STORIES</p><h1>文章归档 <span aria-hidden="true">✿</span></h1><p>慢慢写下的生活，一篇一篇收在这里。</p></header>
+      <section class="archive-years" th:if="${not #lists.isEmpty(archives.items)}">
+        <section class="archive-year" th:each="archive : ${archives.items}">
+          <h2 th:text="${archive.year}">2026</h2>
+          <div class="archive-month" th:each="month : ${archive.months}">
+            <h3 th:text="|${month.month} 月|">12 月</h3>
+            <ul><li th:each="post : ${month.posts}"><time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'MM.dd')}">12.14</time><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">把今天的太阳装进口袋</a><span th:if="${post.pinned}" class="post-pin">置顶</span></li></ul>
+          </div>
+        </section>
+      </section>
+      <div class="empty-notes" th:unless="${not #lists.isEmpty(archives.items)}"><span aria-hidden="true">☁</span><div><h2>还没有归档的故事</h2><p>第一篇文章发布后，它就会出现在这里。</p></div></div>
+      <nav class="pagination" aria-label="文章归档分页" th:if="${archives.hasPrevious() || archives.hasNext()}"><a th:if="${archives.hasPrevious()}" th:href="@{${archives.prevUrl}}">← 上一页</a><span th:text="|${archives.page} / ${archives.totalPages}|">1 / 1</span><a th:if="${archives.hasNext()}" th:href="@{${archives.nextUrl}}">下一页 →</a></nav>
+    </div>
+  </th:block>
+</html>
