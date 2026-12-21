@@ -1,32 +1,42 @@
 <!doctype html>
 <html lang="zh-CN" xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(content = ~{::content}, pageTitle = ${site.title ?: '小太阳的日常'})}">
   <th:block th:fragment="content">
+    <div class="sunrise" th:if="${theme.config.style?.show_intro != false}" hidden aria-hidden="true">
+        <div class="sunrise-sky"><span></span></div>
+        <strong>送你一朵小太阳</strong>
+      </div>
     <div class="page-wrap home-page">
-      <section class="birthday-hero" th:if="${theme.config.style?.show_birthday_hero != false}" th:attr="data-birthday=${theme.config.birthday?.birthday_date ?: ''}">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-star">✳</span> A DAY MADE JUST FOR YOU</p>
-          <h1><span th:text="${theme.config.birthday?.friend_name ?: '今天的主角'}">今天的主角</span><br />生日快乐！</h1>
-          <p class="hero-tagline" th:text="${theme.config.profile?.tagline ?: '把日子过成一颗软乎乎的荷包蛋。'}">把日子过成一颗软乎乎的荷包蛋。</p>
-          <p class="birthday-countdown" data-countdown aria-live="polite">正在准备一份小惊喜……</p>
-          <div class="hero-actions">
-            <button class="button button-primary" type="button" data-open-letter>拆开生日祝福 <span aria-hidden="true">↗</span></button>
-            <a class="button button-quiet" href="#latest-posts">逛逛日常 <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="handwritten">今天也要被世界好好喜欢呀 <span aria-hidden="true">♡</span></p>
+      <div class="birthday-stage" th:if="${theme.config.style?.show_birthday_hero != false}">
+        <div class="birthday-cast" role="img" aria-label="妄想天使的南宫羽、爱芮和千夏穿着奶油黄生日礼服">
+          <img th:src="@{/assets/images/nangong-yu.png}" alt="" />
+          <div><img th:src="@{/assets/images/aria.png}" alt="" /><img th:src="@{/assets/images/sunna.png}" alt="" /></div>
         </div>
-        <div class="hero-art" role="img" aria-label="一只睡在格子毯上的白猫，旁边有暖黄色的太阳花">
-          <span class="art-spark art-spark-one" aria-hidden="true">✳</span>
-          <span class="art-spark art-spark-two" aria-hidden="true">✦</span>
-          <span class="art-orbit" aria-hidden="true"></span>
-          <div class="art-photo">
-            <img th:if="${not #strings.isEmpty(theme.config.birthday?.birthday_photo)}" th:src="${theme.config.birthday.birthday_photo}" alt="生日纪念照片" />
-            <img th:unless="${not #strings.isEmpty(theme.config.birthday?.birthday_photo)}" th:src="@{/assets/images/friend-cat.jpg}" alt="睡在格子毯上的白猫，额头像荷包蛋一样有一颗黄色小点" />
+        <section class="birthday-hero" th:attr="data-birthday=${theme.config.birthday?.birthday_date ?: ''}">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-star">✳</span> A DAY MADE JUST FOR YOU</p>
+            <h1><span th:text="${theme.config.birthday?.friend_name ?: '今天的主角'}">今天的主角</span><br />生日快乐！</h1>
+            <p class="hero-tagline" th:text="${theme.config.profile?.tagline ?: '把日子过成一颗软乎乎的荷包蛋。'}">把日子过成一颗软乎乎的荷包蛋。</p>
+            <p class="birthday-countdown" data-countdown aria-live="polite">愿这一岁，常有好事敲门。</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-open-letter>拆开生日祝福 <span aria-hidden="true">↗</span></button>
+              <a class="button button-quiet" href="#latest-posts">逛逛日常 <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="handwritten">今天也要被世界好好喜欢呀 <span aria-hidden="true">♡</span></p>
           </div>
-          <div class="art-caption"><span>一颗软乎乎的</span><strong>荷包蛋日</strong><span aria-hidden="true">☼</span></div>
-          <span class="art-doodle" aria-hidden="true">♡</span>
-        </div>
-        <div class="hero-bottom-note"><span aria-hidden="true">✿</span> 今天的愿望，慢慢实现就好 <span aria-hidden="true">✿</span></div>
-      </section>
+          <div class="hero-art" role="img" aria-label="一只睡在格子毯上的白猫，旁边有暖黄色的太阳花">
+            <span class="art-spark art-spark-one" aria-hidden="true">✳</span>
+            <img class="sunny-mail" th:src="@{/assets/images/sunny-mail.svg}" alt="" aria-hidden="true" />
+            <span class="art-orbit" aria-hidden="true"></span>
+            <div class="art-photo">
+              <img th:if="${not #strings.isEmpty(theme.config.birthday?.birthday_photo)}" th:src="${theme.config.birthday.birthday_photo}" alt="生日纪念照片" />
+              <img th:unless="${not #strings.isEmpty(theme.config.birthday?.birthday_photo)}" th:src="@{/assets/images/friend-cat.jpg}" alt="睡在格子毯上的白猫，额头像荷包蛋一样有一颗黄色小点" />
+            </div>
+            <div class="art-caption"><span>一颗软乎乎的</span><strong>荷包蛋日</strong><span aria-hidden="true">☼</span></div>
+            <span class="art-doodle" aria-hidden="true">♡</span>
+          </div>
+          <div class="hero-bottom-note"><span aria-hidden="true">✿</span> 今天的愿望，慢慢实现就好 <span aria-hidden="true">✿</span></div>
+        </section>
+      </div>
 
       <section class="latest-section" id="latest-posts" aria-labelledby="latest-title">
         <div class="section-heading">

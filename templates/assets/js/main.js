@@ -1,4 +1,40 @@
 (() => {
+  const intro = document.querySelector(".sunrise");
+  if (intro && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const key = "little-sunshine:intro";
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(key) === "1";
+      sessionStorage.setItem(key, "1");
+    } catch { /* Storage can be disabled. */ }
+    if (!seen) {
+      intro.hidden = false;
+      const dismiss = () => {
+        intro.remove();
+        document.removeEventListener("keydown", dismiss);
+      };
+      intro.addEventListener("click", dismiss);
+      document.addEventListener("keydown", dismiss);
+      setTimeout(dismiss, 1600);
+    }
+  }
+
+  const counter = document.querySelector("[data-opening]");
+  const opening = counter?.dataset.opening;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(opening)) {
+    const start = Date.parse(opening);
+    if (Number.isFinite(start) && new Date(start).toISOString().startsWith(opening)) {
+      const updateDays = () => {
+        const now = new Date();
+        const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        counter.hidden = today < start;
+        counter.querySelector("strong").textContent = (today - start) / 86_400_000 + 1;
+        setTimeout(updateDays, new Date(now).setHours(24, 0, 0, 0) - now);
+      };
+      updateDays();
+    }
+  }
+
   const hero = document.querySelector(".birthday-hero[data-birthday]");
   const countdown = document.querySelector("[data-countdown]");
 
@@ -7,7 +43,7 @@
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawDate || "");
 
     if (!match) {
-      countdown.textContent = "在主题设置里填入生日日期，就能开启倒计时。";
+      countdown.textContent = "愿这一岁，常有好事敲门。";
     } else {
       const [, , monthValue, dayValue] = match;
       const month = Number(monthValue) - 1;

@@ -28,6 +28,11 @@ spec:
     - group: profile
       label: 博客资料
       formSchema:
+        - $formkit: date
+          name: opening_date
+          label: 开站日期
+          value: ""
+          help: "开站当天算第 1 天，留空或未到日期时隐藏。"
         - $formkit: text
           name: tagline
           label: 首页副标题
@@ -39,6 +44,11 @@ spec:
     - group: style
       label: 风格
       formSchema:
+        - $formkit: checkbox
+          name: show_intro
+          label: 首页小太阳开屏动画
+          value: true
+          help: "每个标签页首次打开首页时播放一次。"
         - $formkit: color
           name: accent_color
           label: 主色调

@@ -32,6 +32,9 @@
 
       <footer class="site-footer">
         <p>愿每一个普通日子，都有一点甜。</p>
+        <div class="site-days" hidden th:attr="data-opening=${theme.config.profile?.opening_date ?: ''}">
+          <span aria-hidden="true">☼</span> 小站已陪你走过 <strong></strong> 天
+        </div>
         <div class="footer-meta">
           <span>用一点点阳光和很多喜欢制作</span>
           <span class="footer-flower" aria-hidden="true">✿</span>
@@ -40,7 +43,7 @@
       </footer>
       <dialog class="birthday-dialog" id="birthday-note" aria-labelledby="letter-title">
         <button class="dialog-close" type="button" data-close-letter aria-label="关闭祝福">×</button>
-        <span class="dialog-sun" aria-hidden="true">✳</span>
+        <img class="moon-mail" th:src="@{/assets/images/moon-mail.svg}" alt="" aria-hidden="true" />
         <p class="eyebrow">A LITTLE BIRTHDAY NOTE</p>
         <h2 id="letter-title"><span th:text="${theme.config.birthday?.friend_name ?: '亲爱的同学'}">亲爱的同学</span>，生日快乐！</h2>
         <p class="letter-message" th:text="${theme.config.birthday?.birthday_message ?: '愿你新的一岁，有喜欢的事可做，有温柔的人可爱。'}">愿你新的一岁，有喜欢的事可做，有温柔的人可爱。</p>

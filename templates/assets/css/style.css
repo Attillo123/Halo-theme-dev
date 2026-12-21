@@ -456,11 +456,15 @@ img {
   font-size: 27px;
 }
 
-.art-spark-two {
-  bottom: 20%;
-  left: 2%;
-  color: #d78368;
-  font-size: 21px;
+.sunny-mail {
+  position: absolute;
+  z-index: 2;
+  bottom: 2%;
+  left: 1%;
+  width: clamp(78px, 33%, 132px);
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 5px #73492526);
+  pointer-events: none;
 }
 
 .art-doodle {
@@ -849,11 +853,30 @@ img {
   font-size: 24px;
 }
 
-.dialog-sun {
+.moon-mail {
   display: block;
-  margin-bottom: 3px;
-  color: #dfa63c;
-  font-size: 33px;
+  width: clamp(68px, 14vh, 116px);
+  margin: 0 auto 10px;
+}
+
+.article-content :where(audio, iframe, embed, object, meting-js, .aplayer, .dplayer) {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.article-content audio[controls] {
+  display: block;
+  width: 100%;
+  margin-block: 1em;
+  accent-color: var(--sun-deep);
+}
+
+.article-content audio[controls]::-webkit-media-controls-panel {
+  background-color: var(--paper-deep);
+}
+
+.article-content figure {
+  margin-inline: 0;
 }
 
 .birthday-dialog h2 {
@@ -1736,4 +1759,172 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.site-days {
+  margin: 12px auto;
+  color: #756348;
+  font-size: 13px;
+}
+
+.site-days span, .site-days strong {
+  color: #a56114;
+  font-size: 17px;
+  vertical-align: middle;
+}
+
+.sunrise:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  background: radial-gradient(circle, #fff1cb, var(--paper) 65%);
+  cursor: pointer;
+  animation: sunshine-out 400ms 1150ms forwards;
+}
+
+.sunrise-sky {
+  width: 176px;
+  height: 116px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--sun);
+  border-radius: 0 0 40% 40%;
+}
+
+.sunrise-sky span {
+  display: block;
+  position: relative;
+  margin: 32px auto 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 43%, #744425 3px, transparent 4px),
+              radial-gradient(circle at 67% 43%, #744425 3px, transparent 4px),
+              linear-gradient(#ffdb79, var(--sun));
+  animation: sunshine-rise 800ms cubic-bezier(.2,.8,.3,1.16) both;
+}
+
+.sunrise-sky span::before, .sunrise-sky span::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.sunrise-sky span::before {
+  inset: -18px;
+  background: repeating-conic-gradient(from -3deg, var(--sun) 0 6deg, transparent 6deg 30deg);
+  mask: radial-gradient(circle, transparent 50px, black 51px);
+}
+
+.sunrise-sky span::after {
+  inset: 46px 36px 30px;
+  border-bottom: 3px solid #744425;
+}
+
+.sunrise strong {
+  letter-spacing: .18em;
+  color: #85532c;
+  animation: sunshine-rise 500ms 180ms both;
+}
+
+@keyframes sunshine-rise {
+  from { opacity: 0; transform: translateY(110%) rotate(-12deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sunshine-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunrise:not([hidden]) { display: none; }
+}
+
+.birthday-cast {
+  --cast-height: min(35vw, 56vh, 550px);
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+  pointer-events: none;
+  user-select: none;
+}
+
+.birthday-cast img {
+  height: var(--cast-height);
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 4px 6px #89522120);
+}
+
+.birthday-cast > div {
+  display: flex;
+  align-items: flex-end;
+}
+
+.birthday-cast > div img + img {
+  margin-left: calc(-0.1 * var(--cast-height));
+}
+
+@media (max-width: 1080px) {
+  .birthday-cast { --cast-height: min(29vw, 38vh); }
+}
+/* Ambient light on the two lower corners of the home page. */
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-stage::before,
+  .birthday-stage::after {
+    content: "";
+    position: fixed;
+    z-index: 29;
+    bottom: 0;
+    width: min(28vw, 42vh, 420px);
+    aspect-ratio: 3 / 4;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 14% 20%, #f4b14d 0 2px, transparent 3px),
+      radial-gradient(circle at 74% 35%, #ffce6b 0 3px, transparent 4px),
+      radial-gradient(circle at 67% 62%, #efaa36 0 1px, transparent 2px),
+      radial-gradient(ellipse at 35% 56%, #ffda8099, transparent 66%);
+    animation: corner-glow 4.8s ease-in-out infinite;
+  }
+  .birthday-stage::before { left: 0; }
+  .birthday-stage::after {
+    right: 0;
+    transform: scaleX(-1);
+    animation-duration: 5.3s;
+    animation-delay: -2s;
+  }
+}
+
+@keyframes corner-glow {
+  0%, 100% { opacity: .18; translate: 0 0; }
+  48% { opacity: .86; translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-cast img {
+    transform-origin: center bottom;
+    animation: cast-breathe 4.6s ease-in-out infinite;
+  }
+
+  .birthday-cast > div img:first-child {
+    animation-duration: 3.9s;
+    animation-delay: -1.4s;
+  }
+
+  .birthday-cast > div img:last-child {
+    animation-duration: 5.1s;
+    animation-delay: -3.2s;
+  }
+}
+
+@keyframes cast-breathe {
+  0%, 100% { transform: scale(1); }
+  43% { transform: scale(1.003, 1.012); }
 }
